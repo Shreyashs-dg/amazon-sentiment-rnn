@@ -6,5 +6,41 @@
     "neg_recall": 0.9236,
     "neg_f1": 0.7916,
     "roc_auc": 0.976
+  },
+  "SimpleRNN": {
+    "accuracy": 0.8775,
+    "macro_f1": 0.8115,
+    "neg_precision": 0.5762,
+    "neg_recall": 0.8916,
+    "neg_f1": 0.7,
+    "roc_auc": 0.9453,
+    "best_epoch": 3,
+    "epochs_run": 5,
+    "train_seconds": 87,
+    "params": 1290369
+  },
+  "LSTM": {
+    "accuracy": 0.8989,
+    "macro_f1": 0.8394,
+    "neg_precision": 0.6283,
+    "neg_recall": 0.9052,
+    "neg_f1": 0.7417,
+    "roc_auc": 0.9603,
+    "best_epoch": 3,
+    "epochs_run": 5,
+    "train_seconds": 67,
+    "params": 1315137
+  },
+  "GRU": {
+    "accuracy": 0.8995,
+    "macro_f1": 0.8418,
+    "neg_precision": 0.6269,
+    "neg_recall": 0.9221,
+    "neg_f1": 0.7464,
+    "roc_auc": 0.967,
+    "best_epoch": 2,
+    "epochs_run": 4,
+    "train_seconds": 61,
+    "params": 1307073
   }
 }

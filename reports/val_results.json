@@ -1,0 +1,10 @@
+{
+  "TF-IDF + LogReg": {
+    "accuracy": 0.922,
+    "macro_f1": 0.8718,
+    "neg_precision": 0.6926,
+    "neg_recall": 0.9236,
+    "neg_f1": 0.7916,
+    "roc_auc": 0.976
+  }
+}

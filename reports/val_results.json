@@ -42,5 +42,89 @@
     "epochs_run": 4,
     "train_seconds": 61,
     "params": 1307073
+  },
+  "GRU regularized": {
+    "accuracy": 0.8964,
+    "macro_f1": 0.8382,
+    "neg_precision": 0.6184,
+    "neg_recall": 0.9245,
+    "neg_f1": 0.7411,
+    "roc_auc": 0.9668,
+    "best_epoch": 3,
+    "epochs_run": 5,
+    "train_seconds": 66,
+    "params": 660929,
+    "train_rows": 91252,
+    "config": {
+      "rnn_type": "GRU",
+      "embed_dim": 32,
+      "units": 64,
+      "dropout": 0.5,
+      "embed_dropout": 0.3
+    }
+  },
+  "BiGRU": {
+    "accuracy": 0.904,
+    "macro_f1": 0.846,
+    "neg_precision": 0.6426,
+    "neg_recall": 0.9049,
+    "neg_f1": 0.7515,
+    "roc_auc": 0.9664,
+    "best_epoch": 4,
+    "epochs_run": 6,
+    "train_seconds": 115,
+    "params": 681793,
+    "train_rows": 91252,
+    "config": {
+      "rnn_type": "GRU",
+      "bidirectional": true,
+      "embed_dim": 32,
+      "units": 64,
+      "dropout": 0.5,
+      "embed_dropout": 0.3
+    }
+  },
+  "BiLSTM": {
+    "accuracy": 0.8956,
+    "macro_f1": 0.8352,
+    "neg_precision": 0.6195,
+    "neg_recall": 0.9049,
+    "neg_f1": 0.7355,
+    "roc_auc": 0.9622,
+    "best_epoch": 6,
+    "epochs_run": 8,
+    "train_seconds": 165,
+    "params": 693825,
+    "train_rows": 91252,
+    "config": {
+      "rnn_type": "LSTM",
+      "bidirectional": true,
+      "embed_dim": 32,
+      "units": 64,
+      "dropout": 0.5,
+      "embed_dropout": 0.3
+    }
+  },
+  "Tuned model": {
+    "accuracy": 0.9114,
+    "macro_f1": 0.8576,
+    "neg_precision": 0.6593,
+    "neg_recall": 0.9257,
+    "neg_f1": 0.7701,
+    "roc_auc": 0.9718,
+    "best_epoch": 3,
+    "epochs_run": 5,
+    "train_seconds": 132,
+    "params": 2766401,
+    "train_rows": 91252,
+    "config": {
+      "rnn_type": "GRU",
+      "bidirectional": true,
+      "embed_dim": 128,
+      "units": 128,
+      "dropout": 0.3,
+      "embed_dropout": 0.4,
+      "lr": 0.001
+    }
   }
 }

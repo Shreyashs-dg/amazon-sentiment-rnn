@@ -1,3 +1,7 @@
 RANDOM_STATE = 42
 MAX_LEN = 200     
 VOCAB_SIZE = 20000  
+
+
+
+

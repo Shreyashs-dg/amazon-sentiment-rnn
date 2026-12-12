@@ -1,0 +1,15 @@
+.venv
+.git
+.gitignore
+.vscode
+.pytest_cache
+__pycache__
+*.pyc
+data
+models
+notebooks
+reports
+tests
+*.ipynb
+requirements.txt
+requirements-dev.txt

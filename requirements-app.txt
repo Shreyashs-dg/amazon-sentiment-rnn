@@ -1,0 +1,9 @@
+tensorflow-cpu==X.Y.Z
+keras==X.Y.Z
+numpy==X.Y.Z
+pandas==X.Y.Z
+scikit-learn==X.Y.Z
+joblib==X.Y.Z
+fastapi==X.Y.Z
+uvicorn[standard]==X.Y.Z
+python-multipart==X.Y.Z

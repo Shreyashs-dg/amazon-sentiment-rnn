@@ -8,3 +8,6 @@ jupyter
 ipykernel
 streamlit
 kagglehub
+fastapi
+uvicorn[standard]
+python-multipart

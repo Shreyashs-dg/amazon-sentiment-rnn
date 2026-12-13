@@ -5,10 +5,10 @@ import math
 from pathlib import Path
 
 import joblib
-from tensorflow import keras
 
 from config import MAX_LEN
 from preprocessing import clean_text, encode_texts
+from numpy_bigru import NumpyBiGRU
 
 ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
 MAX_CHARS = 20000     # longer reviews are cut first (the BiGRU only reads 200 words anyway)
@@ -28,7 +28,7 @@ class SentimentEnsemble:
         d = Path(artifacts_dir)
         bundle = joblib.load(d / "baseline_tfidf_logreg.joblib")
         self.tfidf, self.logreg = bundle["tfidf"], bundle["model"]
-        self.bigru = keras.models.load_model(d / "tuned_model.keras", compile=False)
+        self.bigru = NumpyBiGRU(d / "bigru_weights.npz")
         with open(d / "vocab.json") as f:
             self.word_index = json.load(f)
         with open(d / "thresholds.json") as f:
@@ -38,7 +38,7 @@ class SentimentEnsemble:
         """Baseline, BiGRU and ensemble probability of POSITIVE for already-cleaned texts."""
         p_base = self.logreg.predict_proba(self.tfidf.transform(cleaned))[:, 1]
         X = encode_texts(cleaned, self.word_index, MAX_LEN)
-        p_gru = self.bigru.predict(X, batch_size=256, verbose=0).ravel()
+        p_gru = self.bigru.predict(X)
         return p_base, p_gru, (p_base + p_gru) / 2
 
     def predict_proba(self, texts):
@@ -72,3 +72,4 @@ class SentimentEnsemble:
 
     def predict(self, texts):
         return self.predict_batch(texts)
+        

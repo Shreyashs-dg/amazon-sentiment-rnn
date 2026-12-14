@@ -72,4 +72,3 @@ class SentimentEnsemble:
 
     def predict(self, texts):
         return self.predict_batch(texts)
-        

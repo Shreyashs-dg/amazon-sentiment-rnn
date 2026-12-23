@@ -13,3 +13,4 @@ tests
 *.ipynb
 requirements.txt
 requirements-dev.txt
+artifacts/tuned_model.keras

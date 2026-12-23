@@ -1,6 +1,7 @@
 """FastAPI app for the Amazon review sentiment ensemble."""
 import io
 import re
+import os
 
 import pandas as pd
 from fastapi import File, Form, Query, UploadFile
@@ -60,7 +61,7 @@ def predict(review: ReviewIn):
     return result
 
 MAX_BYTES = 10 * 1024 * 1024      # 10 MB
-MAX_ROWS = 10_000
+MAX_ROWS = int(os.environ.get("MAX_ROWS", "10000"))     # the hosted version sets a smaller number
 TEXT_COLUMN_NAMES = ["text", "review", "reviews", "review_text", "reviewtext",
                      "comment", "comments", "content", "body"]
 
@@ -147,3 +148,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(STATIC_DIR / "index.html")
+
+@app.get("/limits")
+def limits():
+    return {"max_rows": MAX_ROWS, "max_mb": MAX_BYTES // (1024 * 1024)}

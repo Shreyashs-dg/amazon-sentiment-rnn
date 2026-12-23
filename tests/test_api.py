@@ -116,4 +116,3 @@ def test_batch_too_many_rows(client):
 
 def test_batch_empty_file(client):
     assert upload(client, "").status_code == 400
-    

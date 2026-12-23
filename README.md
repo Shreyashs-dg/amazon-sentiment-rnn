@@ -135,7 +135,7 @@ curl -X POST "http://127.0.0.1:8000/predict/batch?response_format=csv" \
 The trained artifacts are in `artifacts/`, so the app runs straight after cloning.
 
 ```bash
-git clone https://github.com/<your-username>/amazon-sentiment-rnn.git
+git clone https://github.com/Shreyashs-dg/amazon-sentiment-rnn.git
 cd amazon-sentiment-rnn
 python -m venv .venv
 .venv\Scripts\activate            # Windows (macOS/Linux: source .venv/bin/activate)
